@@ -113,12 +113,21 @@ php artisan serve
 npm run dev
 ```
 
-### Production
+### Queue Worker
+
+If your `.env` file has `QUEUE_CONNECTION=database` (which is the default), you need to run the queue worker to process background jobs like cashback payments:
 
 ```bash
-npm run build
-php artisan serve
+php artisan queue:work
 ```
+
+For development, you can also use:
+
+```bash
+php artisan queue:listen
+```
+
+> **Note:** Without running the queue worker, badge cashback rewards and other queued jobs will not be processed. The jobs will remain in the `jobs` table until a worker picks them up.
 
 Access the application at `http://localhost:8000`
 
@@ -230,12 +239,6 @@ Run specific tests:
 
 ```bash
 php artisan test tests/Feature/AchievementTest.php
-```
-
-Run with coverage:
-
-```bash
-php artisan test --coverage
 ```
 
 ## Project Structure
